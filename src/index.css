@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    transition-property: none;
+  }
+  body {
+    @apply bg-[#FCF8F2] text-kawaii-text;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* --- Strikethrough animation --- */
+  .strikethrough-animate {
+    position: relative;
+    display: inline-block;
+  }
+  .strikethrough-animate::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: width 0.3s ease-in-out;
+  }
+  .strikethrough-animate.struck::after {
+    width: 100%;
+  }
+
+  /* --- Hide scrollbar --- */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* --- Checkbox micro-interaction --- */
+  .checkbox-pop {
+    transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 150ms ease,
+                border-color 150ms ease,
+                box-shadow 150ms ease;
+  }
+  .checkbox-pop:active {
+    transform: scale(0.85);
+  }
+  .checkbox-pop.checked {
+    animation: checkPop 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes checkPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  /* --- Progress bar animation --- */
+  .progress-fill {
+    transition: height 500ms cubic-bezier(0.4, 0, 0.2, 1),
+                width 500ms cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 300ms ease;
+  }
+
+  /* --- Percentage counter animation --- */
+  .percent-animate {
+    transition: color 300ms ease;
+  }
+
+  /* --- Card hover lift --- */
+  .card-lift {
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+  .card-lift:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+
+  /* --- Today column highlight --- */
+  .today-highlight {
+    position: relative;
+  }
+  .today-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(217, 125, 84, 0.04);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* --- Today badge --- */
+  .today-badge {
+    @apply inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider
+           bg-[#D97D54] text-white px-2 py-0.5 rounded-full;
+  }
+
+  /* --- Streak fire --- */
+  .streak-fire {
+    animation: flicker 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes flicker {
+    0%   { transform: scale(1); opacity: 1; }
+    50%  { transform: scale(1.1); opacity: 0.9; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* --- Smooth fade-in --- */
+  .fade-in {
+    animation: fadeIn 200ms ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- Modal overlay --- */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/30 flex items-center justify-center z-50;
+    animation: fadeIn 150ms ease-out;
+  }
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md;
+    animation: modalSlide 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes modalSlide {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+}
